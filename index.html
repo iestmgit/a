@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدول تناوبی مندلیف | Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-0: #070a14;
+    --bg-1: #0d1220;
+    --panel: rgba(15, 20, 35, 0.85);
+    --panel-solid: #131a2e;
+    --border: rgba(99, 132, 200, 0.15);
+    --border-strong: rgba(99, 132, 200, 0.3);
+    --text: #eef2ff;
+    --text-dim: #8b95b5;
+    --accent: #5b8cff;
+    --accent-2: #a855f7;
+    --glow: 0 0 24px rgba(91, 140, 255, 0.4);
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    --radius: 14px;
+  }
+
+  html[data-theme="light"] {
+    --bg-0: #f0f4ff;
+    --bg-1: #e0e8ff;
+    --panel: rgba(255, 255, 255, 0.9);
+    --panel-solid: #ffffff;
+    --border: rgba(91, 140, 255, 0.2);
+    --border-strong: rgba(91, 140, 255, 0.4);
+    --text: #0f1530;
+    --text-dim: #5a6688;
+    --accent: #2563eb;
+    --accent-2: #9333ea;
+    --glow: 0 0 20px rgba(37, 99, 235, 0.25);
+    --shadow: 0 12px 40px rgba(37, 99, 235, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Vazirmatn', system-ui, sans-serif;
+    background: 
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(91,140,255,0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(168,85,247,0.1), transparent),
+      var(--bg-0);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+    transition: background .4s, color .4s;
+  }
+
+  /* ============ TOP BAR ============ */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 0 auto 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: var(--glow);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -.3px;
+    background: linear-gradient(90deg, var(--text), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand p { font-size: .75rem; color: var(--text-dim); margin-top: 2px; }
+
+  .actions { display: flex; gap: 8px; }
+  .icon-btn {
+    width: 42px; height: 42px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(12px);
+    transition: .2s;
+  }
+  .icon-btn:hover { border-color: var(--accent); box-shadow: var(--glow); transform: translateY(-1px); }
+
+  /* ============ SEARCH ============ */
+  .search-wrap {
+    max-width: 520px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  #search {
+    width: 100%;
+    padding: 13px 44px 13px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: .92rem;
+    font-family: inherit;
+    outline: none;
+    transition: .25s;
+    backdrop-filter: blur(12px);
+  }
+  #search:focus { border-color: var(--accent); box-shadow: var(--glow); }
+  .search-icon {
+    position: absolute;
+    right: 16px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    pointer-events: none;
+  }
+
+  /* ============ FILTERS ============ */
+  .filters {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px 0 14px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
+    max-width: 1400px;
+    margin: 0 auto 8px;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: .78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .2s;
+    white-space: nowrap;
+  }
+  .filters button:hover { color: var(--text); border-color: var(--border-strong); }
+  .filters button.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: var(--glow);
+  }
+
+  /* ============ MAIN LAYOUT ============ */
+  .layout {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* ============ TABLE ============ */
+  .table-wrap {
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .ptable {
+    display: grid;
+    grid-template-columns: 34px repeat(18, minmax(0, 1fr));
+    grid-auto-rows: minmax(50px, auto);
+    gap: 4px;
+    direction: ltr;
+  }
+
+  .group-label, .period-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .7rem;
+    color: var(--text-dim);
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .cell {
+    position: relative;
+    border-radius: 7px;
+    padding: 3px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    user-select: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+    border: 1px solid rgba(255,255,255,.12);
+    overflow: hidden;
+    aspect-ratio: 1;
+    min-height: 50px;
+    animation: popIn .35s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .cell .num {
+    position: absolute;
+    top: 3px; left: 5px;
+    font-size: .5rem;
+    opacity: .8;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .cell .sym {
+    font-size: clamp(.75rem, 1.4vw, 1.05rem);
+    font-weight: 800;
+    line-height: 1;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .cell .name {
+    font-size: .48rem;
+    opacity: .9;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .cell:hover {
+    transform: translateY(-3px) scale(1.12);
+    box-shadow: 0 10px 24px rgba(0,0,0,.5), var(--glow);
+    z-index: 10;
+  }
+  .cell.active {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    z-index: 11;
+  }
+  .cell.dim { opacity: .12; filter: grayscale(.9); }
+  .cell.is-fav::before {
+    content: "★";
+    position: absolute;
+    top: 1px; right: 3px;
+    font-size: .55rem;
+    color: #ffd43b;
+    text-shadow: 0 0 6px rgba(255,212,59,.9);
+  }
+  .cell.in-compare::after {
+    content: "⚖";
+    position: absolute;
+    bottom: 1px; right: 3px;
+    font-size: .55rem;
+    color: #fff;
+  }
+
+  /* Category colors */
+  .alkali     { background: linear-gradient(145deg, #ff5757, #c81e1e); }
+  .alkaline   { background: linear-gradient(145deg, #ff9f43, #d97706); }
+  .transition { background: linear-gradient(145deg, #4b9eff, #1e40af); }
+  .post-trans { background: linear-gradient(145deg, #2dd4bf, #0d9488); }
+  .metalloid  { background: linear-gradient(145deg, #fbbf24, #b45309); color:#1a1a1a; }
+  .nonmetal   { background: linear-gradient(145deg, #a78bfa, #6d28d9); }
+  .halogen    { background: linear-gradient(145deg, #fb923c, #c2410c); }
+  .noble      { background: linear-gradient(145deg, #22d3ee, #0e7490); }
+  .lanthanide { background: linear-gradient(145deg, #f472b6, #9d174d); }
+  .actinide   { background: linear-gradient(145deg, #d946ef, #701a75); }
+  .unknown    { background: linear-gradient(145deg, #94a3b8, #475569); }
+
+  .spacer { grid-column: 1 / -1; height: 12px; }
+
+  .lanth-header, .actin-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .55rem;
+    color: var(--text-dim);
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .lanth-header { background: rgba(244, 114, 182, 0.15); border: 1px dashed rgba(244, 114, 182, 0.4); }
+  .actin-header { background: rgba(217, 70, 239, 0.15); border: 1px dashed rgba(217, 70, 239, 0.4); }
+
+  /* ============ ELEMENT MODAL ============ */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(10px);
+    z-index: 200;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; align-items: center; justify-content: center; }
+  
+  .modal {
+    background: var(--panel-solid);
+    border: 1px solid var(--border-strong);
+    border-radius: 24px;
+    padding: 32px;
+    max-width: 640px;
+    width: 100%;
+    position: relative;
+    animation: slideUp .35s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 30px 80px rgba(0,0,0,.7);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal::-webkit-scrollbar { width: 6px; }
+  .modal::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+  @keyframes slideUp {
+    from { transform: translateY(40px) scale(.95); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  .modal-close-btn {
+    position: absolute;
+    top: 20px; left: 20px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.05);
+    color: var(--text);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: .2s;
+  }
+  .modal-close-btn:hover { background: rgba(255,255,255,.15); transform: rotate(90deg); }
+
+  .modal-header {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sym-badge {
+    width: 90px; height: 90px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: var(--glow);
+    flex-shrink: 0;
+  }
+  .sym-badge .s { font-size: 2.2rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; line-height: 1; }
+  .sym-badge .n { font-size: .75rem; opacity: .85; margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+
+  .modal-title h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+  .modal-title .sub { font-size: .88rem; color: var(--text-dim); }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .info-item {
+    padding: 12px 16px;
+    background: rgba(91, 140, 255, 0.06);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .info-item .label { font-size: .75rem; color: var(--text-dim); margin-bottom: 4px; }
+  .info-item .value { font-size: .95rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 24px 0 12px;
+  }
+  .section-head::before {
+    content: "";
+    width: 4px; height: 16px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    border-radius: 2px;
+  }
+
+  .desc {
+    font-size: .92rem;
+    line-height: 1.9;
+    color: var(--text);
+    padding: 14px 16px;
+    background: rgba(91, 140, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: justify;
+  }
+
+  .config-box {
+    padding: 14px 16px;
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .9rem;
+    direction: ltr;
+    text-align: left;
+    letter-spacing: .5px;
+    color: var(--text);
+  }
+
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fact {
+    font-size: .85rem;
+    padding: 10px 12px 10px 28px;
+    background: rgba(91, 140, 255, 0.05);
+    border-radius: 10px;
+    position: relative;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .fact::before {
+    content: "▸";
+    position: absolute;
+    right: 10px;
+    color: var(--accent);
+    font-weight: 900;
+  }
+
+  /* ============ BOHR ============ */
+  .bohr-card {
+    margin-top: 24px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  html[data-theme="light"] .bohr-card { background: rgba(91, 140, 255, 0.04); }
+  .bohr-card .title {
+    font-size: .82rem;
+    color: var(--text-dim);
+    text-align: center;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .bohr-svg { width: 100%; max-width: 320px; display: block; margin: 0 auto; }
+  .nucleus { stroke: var(--accent); stroke-width: 1; }
+  .orbit { fill: none; stroke: rgba(91, 140, 255, 0.3); stroke-width: 1; stroke-dasharray: 2 3; }
+  html[data-theme="light"] .orbit { stroke: rgba(37, 99, 235, 0.3); }
+  .electron { fill: var(--accent); filter: drop-shadow(0 0 3px var(--accent)); }
+  .orbit-group { transform-origin: 150px 150px; animation: spin linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .shell-badges {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .shell-badges span {
+    padding: 4px 12px;
+    background: rgba(91, 140, 255, 0.15);
+    border: 1px solid rgba(91, 140, 255, 0.3);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .85rem;
+    font-weight: 700;
+  }
+
+  /* ============ ACTION BUTTONS ============ */
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .modal-actions button {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel-solid);
+    color: var(--text);
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .modal-actions button:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .modal-actions button.fav-on {
+    background: linear-gradient(135deg, #ffd43b, #f59e0b);
+    color: #1a1a1a;
+    border-color: transparent;
+  }
+  .modal-actions button.cmp-on {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border-color: transparent;
+  }
+
+  /* ============ COMPARE BAR ============ */
+  .compare-bar {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    padding: 12px 20px;
+    background: var(--panel-solid);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 16px 48px rgba(0,0,0,.5);
+    z-index: 80;
+    transition: transform .4s cubic-bezier(.2,.8,.2,1);
+    backdrop-filter: blur(16px);
+  }
+  .compare-bar.show { transform: translateX(-50%) translateY(0); }
+  .compare-bar .chip {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 700;
+  }
+  .compare-bar button {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #ffd43b, #f59e0b);
+    color: #1a1a1a;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: .85rem;
+    cursor: pointer;
+  }
+  .compare-bar button.ghost {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+
+  /* ============ COMPARE MODAL ============ */
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .modal-card {
+    padding: 20px;
+    background: rgba(91, 140, 255, 0.06);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: var(--panel-solid);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-size: .9rem;
+    font-weight: 600;
+    z-index: 300;
+    box-shadow: 0 16px 48px rgba(0,0,0,.5);
+    transition: transform .4s cubic-bezier(.2,.8,.2,1);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    body { padding: 12px; }
+    .ptable {
+      grid-template-columns: 28px repeat(18, minmax(0, 1fr));
+      gap: 2px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .cell { min-height: 40px; padding: 2px; }
+    .cell .sym { font-size: .68rem; }
+    .cell .name { display: none; }
+    .cell .num { font-size: .42rem; }
+    .group-label, .period-label { font-size: .55rem; }
+    .brand h1 { font-size: 1.1rem; }
+    .brand p { display: none; }
+    .modal { padding: 24px 20px; }
+    .modal-header { flex-direction: column; text-align: center; }
+    .facts { grid-template-columns: 1fr; }
+    .modal-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 500px) {
+    .ptable { grid-template-columns: 24px repeat(18, minmax(0, 1fr)); }
+    .cell { min-height: 34px; }
+    .cell .sym { font-size: .58rem; }
+    .cell .num { font-size: .38rem; top: 1px; left: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">⚛️</div>
+    <div>
+      <h1>جدول تناوبی مندلیف</h1>
+      <p>کلیک روی هر عنصر برای دیدن اطلاعات کامل</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="icon-btn" id="favBtn" title="علاقه‌مندی‌ها">★</button>
+    <button class="icon-btn" id="themeBtn" title="تغییر تم">☀️</button>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input id="search" type="text" placeholder="جستجو بر اساس نام، نماد یا عدد اتمی..." />
+</div>
+
+<div class="filters" id="filters"></div>
+
+<div class="layout">
+  <div class="table-wrap">
+    <div class="ptable" id="ptable"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Compare Bar -->
+<div class="compare-bar" id="compareBar">
+  <span class="chip" id="chip1">—</span>
+  <span class="chip" id="chip2">—</span>
+  <button id="doCompare">مقایسه ⚖️</button>
+  <button class="ghost" id="clearCompare">✕</button>
+</div>
+
+<!-- Element Info Modal -->
+<div class="modal-overlay" id="elementModal">
+  <div class="modal" id="elementModalContent"></div>
+</div>
+
+<!-- Compare Modal -->
+<div class="modal-overlay" id="compareOverlay">
+  <div class="modal" style="max-width: 800px">
+    <button class="modal-close-btn" id="compareClose">✕</button>
+    <h2 style="text-align:center;margin-bottom:20px;font-size:1.4rem">⚖️ مقایسه دو عنصر</h2>
+    <div class="modal-grid" id="compareGrid"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   داده‌های عناصر
+   ============================================================ */
+const elements = [
+  [1,"H","هیدروژن",1.008,"nonmetal",1,1,"هیدروژن سبک‌ترین و فراوان‌ترین عنصر جهان است؛ حدود ۷۵٪ جرم عالم را تشکیل می‌دهد. در ستارگان سوخت اصلی همجوشی هسته‌ای است و روی زمین در آب و ترکیبات آلی یافت می‌شود.",["فراوان‌ترین عنصر کیهان","سوخت ستارگان","در آب و ترکیبات آلی","بی‌رنگ و قابل اشتعال"],"1s¹"],
+  [2,"He","هلیوم",4.0026,"noble",1,18,"هلیوم دومین عنصر فراوان کیهان و گاز نجیب بی‌رنگ و بی‌بوست. نقطه جوش بسیار پایینی دارد و در سرمایش فوق‌سرد، بادکنک‌ها و تنفس غواصان کاربرد دارد.",["دومین عنصر فراوان کیهان","نقطه جوش -۲۶۹°C","در سرمایش MRI","گاز نجیب و بی‌واکنش"],"1s²"],
+  [3,"Li","لیتیوم",6.94,"alkali",2,1,"لیتیوم سبک‌ترین فلز جامد است و در باتری‌های قابل شارژ، داروهای روان‌پزشکی و آلیاژهای سبک کاربرد فراوان دارد. بسیار واکنش‌پذیر است و باید در روغن نگهداری شود.",["سبک‌ترین فلز جامد","قلب باتری‌های لیتیوم-یونی","درمان اختلال دوقطبی","واکنش شدید با آب"],"[He] 2s¹"],
+  [4,"Be","بریلیوم",9.0122,"alkaline",2,2,"بریلیوم فلزی سبک، سخت و سمی است. در صنایع هوافضا، پنجره‌های اشعه ایکس و آلیاژهای مس کاربرد دارد.",["سبک و سخت","شفاف به پرتو X","در هوافضا","بسیار سمی"],"[He] 2s²"],
+  [5,"B","بور",10.81,"metalloid",2,13,"بور شبه‌فلزی است که در شیشه‌های مقاوم حرارت (پیرکس)، مواد شوینده و الیاف بور کاربرد دارد.",["شیشه پیرکس","بوراکس","الیاف بور","ریز مغذی گیاهان"],"[He] 2s² 2p¹"],
+  [6,"C","کربن",12.011,"nonmetal",2,14,"کربن ستون فقرات حیات است و در الماس، گرافیت، فولرن و نانولوله‌ها شکل‌های گوناگون دارد.",["پایه حیات","الماس و گرافیت","فولاد و پلاستیک","نانولوله"],"[He] 2s² 2p²"],
+  [7,"N","نیتروژن",14.007,"nonmetal",2,15,"نیتروژن ۷۸٪ جو زمین را تشکیل می‌دهد. در کودها، صنایع غذایی و سرمایش کاربرد دارد.",["۷۸٪ جو زمین","کود اوره","بسته‌بندی غذا","سرمایش"],"[He] 2s² 2p³"],
+  [8,"O","اکسیژن",15.999,"nonmetal",2,16,"اکسیژن حیاتی‌ترین عنصر برای تنفس موجودات زنده است و ۲۱٪ جو را می‌سازد.",["۲۱٪ جو","ضروری برای تنفس","فولادسازی","ازن محافظ زمین"],"[He] 2s² 2p⁴"],
+  [9,"F","فلوئور",18.998,"halogen",2,17,"فلوئور واکنش‌پذیرترین عنصر جدول است. در خمیردندان، تفلون و غنی‌سازی اورانیوم کاربرد دارد.",["واکنش‌پذیرترین","خمیردندان","تفلون","بسیار سمی"],"[He] 2s² 2p⁵"],
+  [10,"Ne","نئون",20.180,"noble",2,18,"نئون در لامپ‌های تبلیغاتی می‌درخشد. درخشش نارنجی-قرمز آن شناخته شده است.",["لامپ نئون","گاز نجیب","درخشش نارنجی","در لیزر"],"[He] 2s² 2p⁶"],
+  [11,"Na","سدیم",22.990,"alkali",3,1,"سدیم فلزی نرم و واکنش‌پذیر است که در نمک خوراکی یافت می‌شود. در لامپ‌های زرد خیابانی کاربرد دارد.",["نمک خوراکی","لامپ زرد","واکنش با آب","ضروری برای بدن"],"[Ne] 3s¹"],
+  [12,"Mg","منیزیم",24.305,"alkaline",3,2,"منیزیم در آلیاژهای هوافضا، مشعل‌های نوری و مکمل‌های غذایی کاربرد دارد. در مرکز کلروفیل است.",["کلروفیل","آلیاژ سبک","مشعل نوری","عضلات"],"[Ne] 3s²"],
+  [13,"Al","آلومینیوم",26.982,"post-trans",3,13,"آلومینیوم فراوان‌ترین فلز پوسته زمین است. سبک، مقاوم و قابل بازیافت.",["فراوان‌ترین فلز","بازیافت ۱۰۰٪","هواپیما","مقاوم به خوردگی"],"[Ne] 3s² 3p¹"],
+  [14,"Si","سیلیسیم",28.085,"metalloid",3,14,"سیلیسیم قلب صنعت الکترونیک است. در تراشه‌ها و سلول‌های خورشیدی کاربرد دارد.",["تراشه","سلول خورشیدی","شیشه","دومین فراوان پوسته"],"[Ne] 3s² 3p²"],
+  [15,"P","فسفر",30.974,"nonmetal",3,15,"فسفر در DNA، ATP و استخوان‌ها نقش کلیدی دارد. در کودها و کبریت کاربرد دارد.",["DNA و ATP","کود","کبریت","سفید سمی"],"[Ne] 3s² 3p³"],
+  [16,"S","گوگرد",32.06,"nonmetal",3,16,"گوگرد زرد رنگ در آتشفشان‌ها یافت می‌شود. در اسید سولفوریک، لاستیک و باروت کاربرد دارد.",["اسید سولفوریک","لاستیک","باروت","بوی گندیده"],"[Ne] 3s² 3p⁴"],
+  [17,"Cl","کلر",35.45,"halogen",3,17,"کلر گازی زرد-سبز و سمی است که برای گندزدایی آب و تولید PVC کاربرد دارد.",["گندزدایی آب","PVC","نمک خوراکی","سمی جنگی"],"[Ne] 3s² 3p⁵"],
+  [18,"Ar","آرگون",39.948,"noble",3,18,"آرگون فراوان‌ترین گاز نجیب جو است. در جوشکاری و لامپ‌ها کاربرد دارد.",["فراوان‌ترین گاز نجیب","جوشکاری","گاز محافظ","لامپ"],"[Ne] 3s² 3p⁶"],
+  [19,"K","پتاسیم",39.098,"alkali",4,1,"پتاسیم در کودها، صابون و عملکرد قلب نقش دارد. بسیار واکنش‌پذیر است.",["کود","قلب","واکنش شدید","صابون"],"[Ar] 4s¹"],
+  [20,"Ca","کلسیم",40.078,"alkaline",4,2,"کلسیم سازنده استخوان‌ها و دندان‌هاست. در سیمان و فولادسازی کاربرد دارد.",["استخوان و دندان","سیمان","فولادسازی","پنجمین فراوان"],"[Ar] 4s²"],
+  [21,"Sc","اسکاندیم",44.956,"transition",4,3,"اسکاندیم در آلیاژهای هوافضا و لامپ‌های متال هالید کاربرد دارد.",["هوافضا","لامپ متال هالید","سبک","کمیاب"],"[Ar] 3d¹ 4s²"],
+  [22,"Ti","تیتانیوم",47.867,"transition",4,4,"تیتانیوم فلزی سبک، مقاوم و زیست‌سازگار است. در ایمپلنت‌ها و هواپیما کاربرد دارد.",["ایمپلنت","هواپیما","رنگدانه TiO₂","مقاوم"],"[Ar] 3d² 4s²"],
+  [23,"V","وانادیم",50.942,"transition",4,5,"وانادیم در فولادهای مقاوم و باتری‌های جریان کاربرد دارد.",["فولاد مقاوم","باتری جریان","کاتالیزور","خون موجودات دریایی"],"[Ar] 3d³ 4s²"],
+  [24,"Cr","کروم",51.996,"transition",4,6,"کروم برای آبکاری و ساخت فولاد ضدزنگ به کار می‌رود. رنگ سبز ترکیبات آن شناخته شده است.",["ضدزنگ","آبکاری","سبز زمردی","Cr⁶ سرطان‌زا"],"[Ar] 3d⁵ 4s¹"],
+  [25,"Mn","منگنز",54.938,"transition",4,7,"منگنز در فولادسازی و باتری‌های خشک کاربرد دارد. در آنزیم‌های گیاهی ضروری است.",["فولادسازی","باتری خشک","آنزیم فتوسنتز","پیرولوزیت"],"[Ar] 3d⁵ 4s²"],
+  [26,"Fe","آهن",55.845,"transition",4,8,"آهن پرکاربردترین فلز صنعتی جهان است. در فولاد، هموگلوبین و ساخت‌وساز کاربرد دارد.",["پرکاربردترین","هموگلوبین","هسته زمین","فولاد و چدن"],"[Ar] 3d⁶ 4s²"],
+  [27,"Co","کبالت",58.933,"transition",4,9,"کبالت در باتری‌های لیتیوم-یونی، آلیاژهای مقاوم و رنگدانه آبی کاربرد دارد.",["باتری Li-ion","رنگدانه آبی","مقاوم حرارت","ویتامین B12"],"[Ar] 3d⁷ 4s²"],
+  [28,"Ni","نیکل",58.693,"transition",4,10,"نیکل در فولاد ضدزنگ، سکه‌ها و باتری‌ها کاربرد دارد.",["ضدزنگ","سکه","باتری","حساسیت پوستی"],"[Ar] 3d⁸ 4s²"],
+  [29,"Cu","مس",63.546,"transition",4,11,"مس رسانای عالی الکتریسیته و گرماست. در سیم‌کشی و آلیاژهای برنز و برنج کاربرد دارد.",["رسانای عالی","سیم‌کشی","برنز","اولین فلز انسان"],"[Ar] 3d¹⁰ 4s¹"],
+  [30,"Zn","روی",65.38,"transition",4,12,"روی برای آبکاری گالوانیزه و در باتری‌ها کاربرد دارد. در بدن برای ایمنی ضروری است.",["گالوانیزه","باتری","ایمنی بدن","ضدآفتاب"],"[Ar] 3d¹⁰ 4s²"],
+  [31,"Ga","گالیم",69.723,"post-trans",4,13,"گالیم در دمای دست ذوب می‌شود! در LEDها و نیمه‌هادی‌ها کاربرد دارد.",["در دست ذوب","LED","ترانزیستور","رسانای شفاف"],"[Ar] 3d¹⁰ 4s² 4p¹"],
+  [32,"Ge","ژرمانیم",72.63,"metalloid",4,14,"ژرمانیم نیمه‌هادی است که در فیبر نوری و دوربین‌های مادون قرمز کاربرد دارد.",["فیبر نوری","دوربین IR","اولین ترانزیستور","نیمه‌هادی"],"[Ar] 3d¹⁰ 4s² 4p²"],
+  [33,"As","آرسنیک",74.922,"metalloid",4,15,"آرسنیک سمی است که در نیمه‌هادی‌ها و آفت‌کش‌ها کاربرد دارد.",["GaAs","آفت‌کش","سمی","سرطان‌زا"],"[Ar] 3d¹⁰ 4s² 4p³"],
+  [34,"Se","سلنیوم",78.971,"nonmetal",4,16,"سلنیوم در سلول‌های خورشیدی، شامپو ضدشوره و شیشه‌سازی کاربرد دارد.",["سلول خورشیدی","ضدشوره","آنتی‌اکسیدان","شیشه"],"[Ar] 3d¹⁰ 4s² 4p⁴"],
+  [35,"Br","برم",79.904,"halogen",4,17,"برم تنها نافلز مایع در دمای اتاق است. در داروسازی و بازدارنده آتش کاربرد دارد.",["تنها نافلز مایع","داروسازی","عکاسی","بازدارنده آتش"],"[Ar] 3d¹⁰ 4s² 4p⁵"],
+  [36,"Kr","کریپتون",83.798,"noble",4,18,"کریپتون در لامپ‌های فلاش عکاسی و لیزرهای خاص کاربرد دارد.",["فلاش عکاسی","لیزر","استاندارد قدیمی متر","گاز نجیب"],"[Ar] 3d¹⁰ 4s² 4p⁶"],
+  [37,"Rb","روبیدیوم",85.468,"alkali",5,1,"روبیدیوم در ساعت‌های اتمی و سلول‌های فتوولتائیک کاربرد دارد.",["ساعت اتمی","فتوولتائیک","واکنش‌پذیر","رادیواکتیو"],"[Kr] 5s¹"],
+  [38,"Sr","استرانسیم",87.62,"alkaline",5,2,"استرانسیم در آتش‌بازی (رنگ قرمز) و سرامیک کاربرد دارد.",["آتش‌بازی قرمز","سرامیک","Sr-90 رادیواکتیو","در دریا"],"[Kr] 5s²"],
+  [39,"Y","ایتریم",88.906,"transition",5,3,"ایتریم در LEDهای سفید، ابررساناها و سرامیک‌های مقاوم کاربرد دارد.",["LED سفید","ابررسانا","سرامیک","هوافضا"],"[Kr] 4d¹ 5s²"],
+  [40,"Zr","زیرکونیوم",91.224,"transition",5,4,"زیرکونیوم در غلاف سوخت هسته‌ای، سرامیک و جواهرسازی کاربرد دارد.",["غلاف سوخت","مقاوم خوردگی","زیرکون","سرامیک"],"[Kr] 4d² 5s²"],
+  [41,"Nb","نیوبیم",92.906,"transition",5,5,"نیوبیم در آلیاژهای ابررسانا (MRI) و فولادهای مقاوم کاربرد دارد.",["ابررسانای MRI","فولاد مقاوم","آهنربای قوی","الهه یونانی"],"[Kr] 4d⁴ 5s¹"],
+  [42,"Mo","مولیبدن",95.95,"transition",5,6,"مولیبدن نقطه ذوب بالا دارد و در فولادهای آلیاژی و کاتالیزورها کاربرد دارد.",["نقطه ذوب بالا","فولاد آلیاژی","کاتالیزور","ریز مغذی"],"[Kr] 4d⁵ 5s¹"],
+  [43,"Tc","تکنسیوم",98,"transition",5,7,"تکنسیوم اولین عنصر مصنوعی است و در پزشکی هسته‌ای کاربرد دارد.",["اولین مصنوعی","پزشکی هسته‌ای","تصویربرداری","رادیواکتیو"],"[Kr] 4d⁵ 5s²"],
+  [44,"Ru","روتنیم",101.07,"transition",5,8,"روتنیم در کاتالیزورهای صنعتی، الکترونیک و آلیاژهای مقاوم کاربرد دارد.",["کاتالیزور","الکترونیک","آلیاژ مقاوم","پالایش نفت"],"[Kr] 4d⁷ 5s¹"],
+  [45,"Rh","رودیم",102.91,"transition",5,9,"رودیم یکی از گران‌ترین فلزات جهان است. در مبدل‌های کاتالیزوری خودرو کاربرد دارد.",["گران‌ترین","مبدل خودرو","جواهرسازی","کمیاب"],"[Kr] 4d⁸ 5s¹"],
+  [46,"Pd","پالادیم",106.42,"transition",5,10,"پالادیم در مبدل‌های خودرو، الکترونیک و جذب هیدروژن کاربرد دارد.",["مبدل خودرو","جذب هیدروژن","جواهرسازی","الکترونیک"],"[Kr] 4d¹⁰"],
+  [47,"Ag","نقره",107.87,"transition",5,11,"نقره بهترین رسانای الکتریسیته و گرماست. در جواهرسازی و ضدعفونی کاربرد دارد.",["بهترین رسانا","جواهرسازی","آینه","ضدعفونی"],"[Kr] 4d¹⁰ 5s¹"],
+  [48,"Cd","کادمیم",112.41,"transition",5,12,"کادمیم در باتری‌های نیکل-کادمیم و رنگدانه‌ها کاربرد دارد. بسیار سمی است.",["باتری Ni-Cd","رنگدانه","سمی","سرطان‌زا"],"[Kr] 4d¹⁰ 5s²"],
+  [49,"In","ایندیوم",114.82,"post-trans",5,13,"ایندیوم در صفحه‌های لمسی (ITO)، LEDها و لحیم‌کاری کاربرد دارد.",["صفحه لمسی","LED","لحیم","نرم و کمیاب"],"[Kr] 4d¹⁰ 5s² 5p¹"],
+  [50,"Sn","قلع",118.71,"post-trans",5,14,"قلع در آبکاری قوطی‌های کنسرو، لحیم‌کاری و برنز کاربرد دارد.",["قوطی کنسرو","لحیم","برنز","طاعون قلع"],"[Kr] 4d¹⁰ 5s² 5p²"],
+  [51,"Sb","آنتیموان",121.76,"metalloid",5,15,"آنتیموان در آلیاژهای باتری، بازدارنده آتش و نیمه‌هادی‌ها کاربرد دارد.",["باتری","بازدارنده آتش","نیمه‌هادی","سمی"],"[Kr] 4d¹⁰ 5s² 5p³"],
+  [52,"Te","تلوریم",127.60,"metalloid",5,16,"تلوریم در سلول‌های خورشیدی (CdTe) و لاستیک‌سازی کاربرد دارد.",["CdTe خورشیدی","ماشین‌کاری","لاستیک","کمیاب"],"[Kr] 4d¹⁰ 5s² 5p⁴"],
+  [53,"I","ید",126.90,"halogen",5,17,"ید برای عملکرد غده تیروئید ضروری است. در نمک یددار و ضدعفونی کاربرد دارد.",["تیروئید","نمک یددار","ضدعفونی","بخار بنفش"],"[Kr] 4d¹⁰ 5s² 5p⁵"],
+  [54,"Xe","زنون",131.29,"noble",5,18,"زنون در لامپ‌های خودرو، بیهوشی و لیزر کاربرد دارد.",["لامپ خودرو","بیهوشی","لیزر","گاز سنگین"],"[Kr] 4d¹⁰ 5s² 5p⁶"],
+  [55,"Cs","سزیم",132.91,"alkali",6,1,"سزیم در ساعت‌های اتمی (تعریف ثانیه) و حفاری نفت کاربرد دارد.",["ساعت اتمی","حفاری نفت","واکنش‌پذیرترین","طلایی"],"[Xe] 6s¹"],
+  [56,"Ba","باریم",137.33,"alkaline",6,2,"باریم در تصویربرداری پزشکی و آتش‌بازی (سبز) کاربرد دارد.",["بلع باریم","آتش‌بازی سبز","سمی","گل حفاری"],"[Xe] 6s²"],
+  [57,"La","لانتان",138.91,"lanthanide",6,3,"لانتان در باتری‌های هیدرید فلزی و لنزهای دوربین کاربرد دارد.",["باتری هیدرید","لنز دوربین","کاتالیزور","نام: پنهان"],"[Xe] 5d¹ 6s²"],
+  [58,"Ce","سریم",140.12,"lanthanide",0,0,"سریم فراوان‌ترین لانتانید است. در سنگ چخماق، کاتالیزور خودرو و صیقل شیشه کاربرد دارد.",["فراوان‌ترین لانتانید","سنگ چخماق","کاتالیزور","صیقل شیشه"],"[Xe] 4f¹ 5d¹ 6s²"],
+  [59,"Pr","پرازئودیمیم",140.91,"lanthanide",0,0,"پرازئودیمیم در آهنرباهای قوی و شیشه‌های رنگی کاربرد دارد.",["آهنربای قوی","شیشه رنگی","جوشکاری","سبز"],"[Xe] 4f³ 6s²"],
+  [60,"Nd","نئودیمیم",144.24,"lanthanide",0,0,"نئودیمیم در آهنرباهای فوق‌قوی (NdFeB)، لیزر و هدفون کاربرد دارد.",["آهنربای NdFeB","لیزر","هدفون","قوی‌ترین آهنربا"],"[Xe] 4f⁴ 6s²"],
+  [61,"Pm","پرومتیوم",145,"lanthanide",0,0,"پرومتیوم تنها لانتانید رادیواکتیو است. در باتری هسته‌ای و رنگ شب‌نما کاربرد دارد.",["تنها لانتانید رادیواکتیو","باتری هسته‌ای","رنگ شب‌نما","کمیاب"],"[Xe] 4f⁵ 6s²"],
+  [62,"Sm","ساماریوم",150.36,"lanthanide",0,0,"ساماریوم در آهنرباهای SmCo و راکتورهای هسته‌ای کاربرد دارد.",["آهنربای SmCo","راکتور هسته‌ای","لیزر","جذب نوترون"],"[Xe] 4f⁶ 6s²"],
+  [63,"Eu","اروپیم",151.96,"lanthanide",0,0,"اروپیم در تلویزیون‌های رنگی، اسکناس یورو و LED کاربرد دارد.",["تلویزیون رنگی","اسکناس یورو","LED قرمز","فلورسنت"],"[Xe] 4f⁷ 6s²"],
+  [64,"Gd","گادولینیوم",157.25,"lanthanide",0,0,"گادولینیوم در MRI (عامل کنتراست) و راکتورهای هسته‌ای کاربرد دارد.",["کنتراست MRI","راکتور هسته‌ای","جذب نوترون","ابررسانا"],"[Xe] 4f⁷ 5d¹ 6s²"],
+  [65,"Tb","تربیم",158.93,"lanthanide",0,0,"تربیم در LEDهای سبز، فلورسنت و آلیاژهای مغناطیسی کاربرد دارد.",["LED سبز","فلورسنت","مغناطیسی","صوتی"],"[Xe] 4f⁹ 6s²"],
+  [66,"Dy","دیسپروزیم",162.50,"lanthanide",0,0,"دیسپروزیم در آهنرباهای NdFeB و لیزر کاربرد دارد.",["آهنربای NdFeB","لیزر","راکتور","مغناطیسی"],"[Xe] 4f¹⁰ 6s²"],
+  [67,"Ho","هولمیوم",164.93,"lanthanide",0,0,"هولمیوم در لیزرهای پزشکی و آهنرباهای قوی کاربرد دارد.",["لیزر پزشکی","آهنربای قوی","شیشه رنگی","نوترون"],"[Xe] 4f¹¹ 6s²"],
+  [68,"Er","اربیوم",167.26,"lanthanide",0,0,"اربیوم در تقویت‌کننده‌های فیبر نوری و لیزر کاربرد دارد.",["فیبر نوری","لیزر","شیشه صورتی","طبی"],"[Xe] 4f¹² 6s²"],
+  [69,"Tm","تولیوم",168.93,"lanthanide",0,0,"تولیوم در دستگاه‌های پرتو ایکس قابل حمل و لیزر کاربرد دارد.",["پرتو ایکس","لیزر","نادر","آبی"],"[Xe] 4f¹³ 6s²"],
+  [70,"Yb","ایتربیم",173.05,"lanthanide",0,0,"ایتربیم در ساعت‌های اتمی نسل جدید و لیزر فمتوثانیه کاربرد دارد.",["ساعت اتمی","لیزر فمتو","فولاد","نادر"],"[Xe] 4f¹⁴ 6s²"],
+  [71,"Lu","لوتشیم",174.97,"lanthanide",0,0,"لوتشیم در توموگرافی PET و کاتالیزورهای پالایش نفت کاربرد دارد.",["PET","کاتالیزور نفت","نادر","گران‌ترین"],"[Xe] 4f¹⁴ 5d¹ 6s²"],
+  [72,"Hf","هافنیوم",178.49,"transition",6,4,"هافنیوم در میله‌های کنترل راکتور و آلیاژهای مقاوم کاربرد دارد.",["راکتور هسته‌ای","مقاوم حرارت","زیرکونیوم","نقطه ذوب بالا"],"[Xe] 4f¹⁴ 5d² 6s²"],
+  [73,"Ta","تانتال",180.95,"transition",6,5,"تانتال در خازن‌های الکترونیکی و ایمپلنت پزشکی کاربرد دارد.",["خازن","ایمپلنت","مقاوم خوردگی","کمیاب"],"[Xe] 4f¹⁴ 5d³ 6s²"],
+  [74,"W","تنگستن",183.84,"transition",6,6,"تنگستن بالاترین نقطه ذوب فلزات را دارد. در رشته لامپ و ابزار برش کاربرد دارد.",["بالاترین ذوب","رشته لامپ","ابزار برش","آلیاژ سنگین"],"[Xe] 4f¹⁴ 5d⁴ 6s²"],
+  [75,"Re","رنیوم",186.21,"transition",6,7,"رنیوم یکی از کمیاب‌ترین فلزات است. در موتور جت و کاتالیزورها کاربرد دارد.",["موتور جت","کاتالیزور","بسیار کمیاب","ذوب بالا"],"[Xe] 4f¹⁴ 5d⁵ 6s²"],
+  [76,"Os","اسمیم",190.23,"transition",6,8,"اسمیم چگال‌ترین عنصر طبیعی است. در نوک خودکارها کاربرد دارد.",["چگال‌ترین طبیعی","نوک خودکار","مخاطب","سمی"],"[Xe] 4f¹⁴ 5d⁶ 6s²"],
+  [77,"Ir","ایریدیم",192.22,"transition",6,9,"ایریدیم مقاوم‌ترین فلز به خوردگی است. در شهاب‌سنگ‌ها یافت می‌شود.",["مقاوم به خوردگی","شهاب‌سنگ","دایناسورها","کمیاب"],"[Xe] 4f¹⁴ 5d⁷ 6s²"],
+  [78,"Pt","پلاتین",195.08,"transition",6,10,"پلاتین در جواهرسازی، مبدل خودرو و تجهیزات آزمایشگاهی کاربرد دارد.",["جواهرسازی","مبدل خودرو","آزمایشگاه","گران‌بها"],"[Xe] 4f¹⁴ 5d⁹ 6s¹"],
+  [79,"Au","طلا",196.97,"transition",6,11,"طلا فلزی گران‌بها، رسانا و مقاوم به خوردگی است. در جواهرسازی و الکترونیک کاربرد دارد.",["جواهرسازی","الکترونیک","ذخیره ارزش","مقاوم"],"[Xe] 4f¹⁴ 5d¹⁰ 6s¹"],
+  [80,"Hg","جیوه",200.59,"transition",6,12,"جیوه تنها فلز مایع در دمای اتاق است. در دماسنج و لامپ‌های فلورسنت کاربرد داشت. سمی است.",["تنها فلز مایع","دماسنج","فلورسنت","سمی"],"[Xe] 4f¹⁴ 5d¹⁰ 6s²"],
+  [81,"Tl","تالیم",204.38,"post-trans",6,13,"تالیم بسیار سمی است. در تشخیص پزشکی و آشکارساز IR کاربرد دارد.",["بسیار سمی","تشخیص پزشکی","IR","بی‌بو"],"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹"],
+  [82,"Pb","سرب",207.2,"post-trans",6,14,"سرب فلزی سنگین و سمی است. در باتری خودرو و حفاظت پرتو کاربرد دارد.",["باتری خودرو","حفاظت پرتو","سمی مغز","محدود"],"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²"],
+  [83,"Bi","بیسموت",208.98,"post-trans",6,15,"بیسموت سنگین اما کم‌سم است. در داروسازی و بلورهای رنگین‌کمانی کاربرد دارد.",["داروسازی","ذوب‌پایین","بلور رنگی","کم‌سم"],"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³"],
+  [84,"Po","پولونیوم",209,"post-trans",6,16,"پولونیوم رادیواکتیو و بسیار سمی است. در منابع گرمایی فضایی کاربرد دارد.",["رادیواکتیو","گرمایی فضایی","ماری کوری","سمی"],"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴"],
+  [85,"At","استاتین",210,"halogen",6,17,"استاتین کمیاب‌ترین عنصر طبیعی است. رادیواکتیو و برای درمان سرطان بررسی می‌شود.",["کمیاب‌ترین طبیعی","رادیواکتیو","درمان سرطان","<۳۰ گرم"],"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵"],
+  [86,"Rn","رادون",222,"noble",6,18,"رادون گاز نجیب رادیواکتیو است. عامل سرطان ریه در زیرزمین‌هاست.",["گاز رادیواکتیو","زیرزمین","سرطان ریه","رادیوم"],"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶"],
+  [87,"Fr","فرانسیم",223,"alkali",7,1,"فرانسیم ناپایدارترین عنصر طبیعی است. نیمه‌عمر آن ۲۲ دقیقه است.",["ناپایدارترین","۲۲ دقیقه","کمیاب","رادیواکتیو"],"[Rn] 7s¹"],
+  [88,"Ra","رادیوم",226,"alkaline",7,2,"رادیوم توسط ماری کوری کشف شد. در رنگ‌های شب‌نما کاربرد داشت.",["ماری کوری","شب‌نما","رادیواکتیو","سرطان"],"[Rn] 7s²"],
+  [89,"Ac","اکتینیم",227,"actinide",7,3,"اکتینیم رادیواکتیو و درخشان است. در منابع نوترونی کاربرد دارد.",["رادیواکتیو","درخشان","نوترون","سرطان"],"[Rn] 6d¹ 7s²"],
+  [90,"Th","توریوم",232.04,"actinide",0,0,"توریوم سوخت هسته‌ای آینده است. در گازهای شب‌نما کاربرد دارد.",["سوخت آینده","شب‌نما","رادیواکتیو","فراوان"],"[Rn] 6d² 7s²"],
+  [91,"Pa","پروتاکتینیم",231.04,"actinide",0,0,"پروتاکتینیم کمیاب و رادیواکتیو است. در تحقیقات هسته‌ای کاربرد دارد.",["کمیاب","رادیواکتیو","هسته‌ای","سمی"],"[Rn] 5f² 6d¹ 7s²"],
+  [92,"U","اورانیوم",238.03,"actinide",0,0,"اورانیوم سوخت اصلی راکتورهای هسته‌ای است. چگال و رادیواکتیو.",["سوخت هسته‌ای","چگال","رادیواکتیو","سلاح"],"[Rn] 5f³ 6d¹ 7s²"],
+  [93,"Np","نپتونیوم",237,"actinide",0,0,"نپتونیوم اولین عنصر فرااورانیوم است. مصنوعی و رادیواکتیو.",["مصنوعی","فرااورانیوم","رادیواکتیو","پلوتونیوم"],"[Rn] 5f⁴ 6d¹ 7s²"],
+  [94,"Pu","پلوتونیوم",244,"actinide",0,0,"پلوتونیوم در سلاح‌های هسته‌ای و راکتورها کاربرد دارد. بسیار خطرناک.",["سلاح هسته‌ای","راکتور","خطرناک","رادیواکتیو"],"[Rn] 5f⁶ 7s²"],
+  [95,"Am","آمریسیم",243,"actinide",0,0,"آمریسیم در آشکارسازهای دود کاربرد دارد.",["آشکارساز دود","رادیواکتیو","مصنوعی","آمریکا"],"[Rn] 5f⁷ 7s²"],
+  [96,"Cm","کوریم",247,"actinide",0,0,"کوریم به افتخار ماری و پیر کوری نامگذاری شد. در فضاپیماها کاربرد دارد.",["ماری کوری","فضاپیما","رادیواکتیو","مصنوعی"],"[Rn] 5f⁷ 6d¹ 7s²"],
+  [97,"Bk","برکلیوم",247,"actinide",0,0,"برکلیوم به افتخار دانشگاه برکلی نامگذاری شد. مصنوعی است.",["برکلی","مصنوعی","رادیواکتیو","نادر"],"[Rn] 5f⁹ 7s²"],
+  [98,"Cf","کالیفرنیوم",251,"actinide",0,0,"کالیفرنیوم منبع نوترونی قوی است. گران‌ترین عنصر جهان.",["گران‌ترین","نوترون","کالیفرنیا","مصنوعی"],"[Rn] 5f¹⁰ 7s²"],
+  [99,"Es","اینشتینیوم",252,"actinide",0,0,"اینشتینیوم به افتخار اینشتین نامگذاری شد. در تحقیقات کاربرد دارد.",["اینشتین","مصنوعی","رادیواکتیو","تحقیقات"],"[Rn] 5f¹¹ 7s²"],
+  [100,"Fm","فرمیوم",257,"actinide",0,0,"فرمیوم به افتخار انریکو فرمی نامگذاری شد. مصنوعی است.",["فرمی","مصنوعی","رادیواکتیو","نادر"],"[Rn] 5f¹² 7s²"],
+  [101,"Md","مندلیویوم",258,"actinide",0,0,"مندلیویوم به افتخار مندلیف نامگذاری شد. مصنوعی است.",["مندلیف","مصنوعی","رادیواکتیو","نادر"],"[Rn] 5f¹³ 7s²"],
+  [102,"No","نوبلیوم",259,"actinide",0,0,"نوبلیوم به افتخار آلفرد نوبل نامگذاری شد. مصنوعی است.",["نوبل","مصنوعی","رادیواکتیو","نادر"],"[Rn] 5f¹⁴ 7s²"],
+  [103,"Lr","لورنسیوم",266,"actinide",0,0,"لورنسیوم به افتخار ارنست لورنس نامگذاری شد. مصنوعی است.",["لورنس","مصنوعی","رادیواکتیو","نادر"],"[Rn] 5f¹⁴ 7s² 7p¹"],
+  [104,"Rf","رادرفوردیم",267,"transition",7,4,"رادرفوردیم مصنوعی و رادیواکتیو است. به افتخار رادرفورد نامگذاری شد.",["رادرفورد","مصنوعی","رادیواکتیو","ناپایدار"],"[Rn] 5f¹⁴ 6d² 7s²"],
+  [105,"Db","دوبنیوم",268,"transition",7,5,"دوبنیوم به افتخار شهر دوبنا نامگذاری شد. مصنوعی است.",["دوبنا","مصنوعی","ناپایدار","رادیواکتیو"],"[Rn] 5f¹⁴ 6d³ 7s²"],
+  [106,"Sg","سیبورگیوم",269,"transition",7,6,"سیبورگیوم به افتخار گلن سیبورگ نامگذاری شد. مصنوعی است.",["سیبورگ","مصنوعی","ناپایدار","رادیواکتیو"],"[Rn] 5f¹⁴ 6d⁴ 7s²"],
+  [107,"Bh","بوریوم",270,"transition",7,7,"بوریوم به افتخار نیلز بور نامگذاری شد. مصنوعی است.",["بور","مصنوعی","ناپایدار","رادیواکتیو"],"[Rn] 5f¹⁴ 6d⁵ 7s²"],
+  [108,"Hs","هاسیوم",269,"transition",7,8,"هاسیوم به افتخار ایالت هسن آلمان نامگذاری شد.",["هسن","مصنوعی","ناپایدار","رادیواکتیو"],"[Rn] 5f¹⁴ 6d⁶ 7s²"],
+  [109,"Mt","مایتنریوم",278,"unknown",7,9,"مایتنریوم به افتخار لیزه مایتنر نامگذاری شد.",["مایتنر","مصنوعی","ناپایدار","رادیواکتیو"],"[Rn] 5f¹⁴ 6d⁷ 7s²"],
+  [110,"Ds","دارمشتاتیم",281,"unknown",7,10,"دارمشتاتیم به افتخار شهر دارمشتات نامگذاری شد.",["دارمشتات","مصنوعی","ناپایدار","رادیواکتیو"],"[Rn] 5f¹⁴ 6d⁸ 7s²"],
+  [111,"Rg","رونتگنیوم",282,"unknown",7,11,"رونتگنیوم به افتخار رونتگن، کاشف اشعه X، نامگذاری شد.",["رونتگن","مصنوعی","ناپایدار","رادیواکتیو"],"[Rn] 5f¹⁴ 6d⁹ 7s²"],
+  [112,"Cn","کوپرنیسیم",285,"unknown",7,12,"کوپرنیسیم به افتخار کوپرنیک نامگذاری شد.",["کوپرنیک","مصنوعی","ناپایدار","فرار"],"[Rn] 5f¹⁴ 6d¹⁰ 7s²"],
+  [113,"Nh","نیهونیوم",286,"unknown",7,13,"نیهونیوم به افتخار ژاپن نامگذاری شد.",["ژاپن","مصنوعی","ناپایدار","رادیواکتیو"],"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹"],
+  [114,"Fl","فلروویوم",289,"unknown",7,14,"فلروویوم به افتخار فلروف نامگذاری شد.",["فلروف","مصنوعی","ناپایدار","رادیواکتیو"],"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²"],
+  [115,"Mc","مسکوویوم",290,"unknown",7,15,"مسکوویوم به افتخار مسکو نامگذاری شد.",["مسکو","مصنوعی","ناپایدار","رادیواکتیو"],"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³"],
+  [116,"Lv","لیورموریوم",293,"unknown",7,16,"لیورموریوم به افتخار آزمایشگاه لیورمور نامگذاری شد.",["لیورمور","مصنوعی","ناپایدار","رادیواکتیو"],"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴"],
+  [117,"Ts","تنسین",294,"unknown",7,17,"تنسین به افتخار تنسی نامگذاری شد. سنگین‌ترین هالوژن است.",["تنسی","سنگین‌ترین هالوژن","مصنوعی","ناپایدار"],"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵"],
+  [118,"Og","اوگانسون",294,"unknown",7,18,"اوگانسون سنگین‌ترین عنصر شناخته‌شده است. به افتخار اوگانسیان نامگذاری شد.",["سنگین‌ترین","اوگانسیان","مصنوعی","ناپایدار"],"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶"],
+];
+
+const catNames = {
+  alkali:"فلز قلیایی", alkaline:"فلز قلیایی خاکی", transition:"فلز واسطه",
+  "post-trans":"فلز پس‌واسطه", metalloid:"شبه‌فلز", nonmetal:"نافلز",
+  halogen:"هالوژن", noble:"گاز نجیب", lanthanide:"لانتانید",
+  actinide:"اکتینید", unknown:"نامشخص"
+};
+
+/* ============ Helpers ============ */
+const $ = id => document.getElementById(id);
+let toastTimer;
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function electronShells(Z) {
+  const caps = [2, 8, 18, 32, 32, 18, 8];
+  const shells = [];
+  let remaining = Z;
+  for (let i = 0; i < caps.length && remaining > 0; i++) {
+    const e = Math.min(remaining, caps[i]);
+    shells.push(e);
+    remaining -= e;
+  }
+  return shells;
+}
+
+/* ============ Sound ============ */
+let audioCtx;
+function playClick() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(880, audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.08);
+    g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+    o.start(); o.stop(audioCtx.currentTime + 0.15);
+  } catch(e) {}
+}
+
+/* ============ Theme ============ */
+let theme = localStorage.getItem("pt-theme") || "dark";
+document.documentElement.setAttribute("data-theme", theme);
+$("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+$("themeBtn").addEventListener("click", () => {
+  theme = theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", theme);
+  $("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+  localStorage.setItem("pt-theme", theme);
+  playClick();
+});
+
+/* ============ Favorites ============ */
+let favorites = JSON.parse(localStorage.getItem("pt-favorites") || "[]");
+function saveFav() { localStorage.setItem("pt-favorites", JSON.stringify(favorites)); }
+
+/* ============ Compare ============ */
+let compareList = JSON.parse(localStorage.getItem("pt-compare") || "[]");
+function saveCmp() { localStorage.setItem("pt-compare", JSON.stringify(compareList)); updateCompareBar(); }
+
+function updateCompareBar() {
+  const bar = $("compareBar");
+  if (compareList.length === 0) { bar.classList.remove("show"); return; }
+  bar.classList.add("show");
+  const e1 = elements.find(e => e[0] === compareList[0]);
+  const e2 = compareList[1] ? elements.find(e => e[0] === compareList[1]) : null;
+  $("chip1").textContent = e1 ? `${e1[1]} ${e1[2]}` : "—";
+  $("chip2").textContent = e2 ? `${e2[1]} ${e2[2]}` : "—";
+}
+
+$("clearCompare").addEventListener("click", () => {
+  compareList = [];
+  saveCmp();
+  document.querySelectorAll(".cell.in-compare").forEach(c => c.classList.remove("in-compare"));
+  playClick();
+});
+$("doCompare").addEventListener("click", () => {
+  if (compareList.length < 2) { toast("دو عنصر انتخاب کن ⚖️"); return; }
+  openCompare(compareList[0], compareList[1]);
+  playClick();
+});
+
+/* ============ Table Build ============ */
+const ptable = $("ptable");
+
+/* Add group number labels (top row) */
+const groupNums = document.createElement("div");
+groupNums.className = "group-label";
+groupNums.textContent = "";
+ptable.appendChild(groupNums);
+for (let g = 1; g <= 18; g++) {
+  const lbl = document.createElement("div");
+  lbl.className = "group-label";
+  lbl.textContent = g;
+  ptable.appendChild(lbl);
+}
+
+/* Periods 1-7 with cells */
+for (let p = 1; p <= 7; p++) {
+  const pl = document.createElement("div");
+  pl.className = "period-label";
+  pl.style.gridRow = p + 1;
+  pl.style.gridColumn = 1;
+  pl.textContent = p;
+  ptable.appendChild(pl);
+}
+
+/* Main group elements (rows 1-7, skipping lanthanides/actinides in row 6-7 at col 3) */
+elements.filter(e => e[5] >= 1 && e[5] <= 7 && e[4] !== "lanthanide" && e[4] !== "actinide").forEach(el => {
+  const [num, sym, name, mass, cat, row, col] = el;
+  const d = document.createElement("div");
+  d.className = `cell ${cat}`;
+  d.style.gridRow = row + 1;
+  d.style.gridColumn = col + 1;
+  d.style.animationDelay = `${Math.min(num * 3, 350)}ms`;
+  d.dataset.num = num;
+  d.dataset.sym = sym.toLowerCase();
+  d.dataset.name = name;
+  d.dataset.cat = cat;
+  d.innerHTML = `<span class="num">${num}</span><span class="sym">${sym}</span><span class="name">${name}</span>`;
+  if (favorites.includes(num)) d.classList.add("is-fav");
+  if (compareList.includes(num)) d.classList.add("in-compare");
+  d.addEventListener("click", () => { playClick(); showInfo(el); });
+  ptable.appendChild(d);
+});
+
+/* La/Ac placeholder in main table (row 6, col 3 and row 7, col 3) */
+const laPlaceholder = document.createElement("div");
+laPlaceholder.className = "cell lanthanide";
+laPlaceholder.style.gridRow = 7;
+laPlaceholder.style.gridColumn = 4;
+laPlaceholder.style.opacity = ".5";
+laPlaceholder.innerHTML = `<span class="sym">57-71</span><span class="name">La-Lu</span>`;
+laPlaceholder.title = "لانتانیدها (پایین)";
+ptable.appendChild(laPlaceholder);
+
+const acPlaceholder = document.createElement("div");
+acPlaceholder.className = "cell actinide";
+acPlaceholder.style.gridRow = 8;
+acPlaceholder.style.gridColumn = 4;
+acPlaceholder.style.opacity = ".5";
+acPlaceholder.innerHTML = `<span class="sym">89-103</span><span class="name">Ac-Lr</span>`;
+acPlaceholder.title = "اکتینیدها (پایین)";
+ptable.appendChild(acPlaceholder);
+
+/* Spacer */
+const spacer = document.createElement("div");
+spacer.className = "spacer";
+spacer.style.gridRow = 9;
+spacer.style.gridColumn = "1 / -1";
+ptable.appendChild(spacer);
+
+/* Lanthanide header label */
+const laHead = document.createElement("div");
+laHead.className = "lanth-header";
+laHead.style.gridRow = 10;
+laHead.style.gridColumn = "2 / 4";
+laHead.textContent = "لانتانیدها ←";
+ptable.appendChild(laHead);
+
+/* Lanthanides row (row 10) */
+elements.filter(e => e[4] === "lanthanide").forEach((el, i) => {
+  const [num, sym, name, mass, cat] = el;
+  const d = document.createElement("div");
+  d.className = `cell ${cat}`;
+  d.style.gridRow = 10;
+  d.style.gridColumn = 4 + i;
+  d.dataset.num = num;
+  d.dataset.sym = sym.toLowerCase();
+  d.dataset.name = name;
+  d.dataset.cat = cat;
+  d.innerHTML = `<span class="num">${num}</span><span class="sym">${sym}</span><span class="name">${name}</span>`;
+  if (favorites.includes(num)) d.classList.add("is-fav");
+  if (compareList.includes(num)) d.classList.add("in-compare");
+  d.addEventListener("click", () => { playClick(); showInfo(el); });
+  ptable.appendChild(d);
+});
+
+/* Actinide header label */
+const acHead = document.createElement("div");
+acHead.className = "actin-header";
+acHead.style.gridRow = 11;
+acHead.style.gridColumn = "2 / 4";
+acHead.textContent = "اکتینیدها ←";
+ptable.appendChild(acHead);
+
+/* Actinides row (row 11) */
+elements.filter(e => e[4] === "actinide").forEach((el, i) => {
+  const [num, sym, name, mass, cat] = el;
+  const d = document.createElement("div");
+  d.className = `cell ${cat}`;
+  d.style.gridRow = 11;
+  d.style.gridColumn = 4 + i;
+  d.dataset.num = num;
+  d.dataset.sym = sym.toLowerCase();
+  d.dataset.name = name;
+  d.dataset.cat = cat;
+  d.innerHTML = `<span class="num">${num}</span><span class="sym">${sym}</span><span class="name">${name}</span>`;
+  if (favorites.includes(num)) d.classList.add("is-fav");
+  if (compareList.includes(num)) d.classList.add("in-compare");
+  d.addEventListener("click", () => { playClick(); showInfo(el); });
+  ptable.appendChild(d);
+});
+
+/* ============ Element Modal ============ */
+const elementModal = $("elementModal");
+const elementModalContent = $("elementModalContent");
+
+function showInfo(el) {
+  const [num, sym, name, mass, cat, row, col, desc, facts, config] = el;
+  const shells = electronShells(num);
+  const rowCol = (row === 0 && col === 0) ? "—" : `${row} / ${col}`;
+
+  elementModalContent.innerHTML = `
+    <button class="modal-close-btn" id="closeElementModal">✕</button>
+    <div class="modal-header">
+      <div class="sym-badge ${cat}">
+        <div class="s">${sym}</div>
+        <div class="n">${num}</div>
+      </div>
+      <div class="modal-title">
+        <h2>${name}</h2>
+        <div class="sub">${catNames[cat]}</div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item"><div class="label">جرم اتمی</div><div class="value">${mass}</div></div>
+      <div class="info-item"><div class="label">دوره / گروه</div><div class="value">${rowCol}</div></div>
+    </div>
+
+    <div class="section-head">پیکربندی الکترونی</div>
+    <div class="config-box">${config}</div>
+
+    <div class="section-head">توضیح</div>
+    <div class="desc">${desc}</div>
+
+    <div class="section-head">نکات کلیدی</div>
+    <div class="facts">
+      ${facts.map(f => `<div class="fact">${f}</div>`).join("")}
+    </div>
+
+    <div class="bohr-card">
+      <div class="title">⚛️ مدل بور</div>
+      ${buildBohrSVG(shells, sym, "nuc" + num)}
+      <div class="shell-badges">
+        ${shells.map(s => `<span>${s}</span>`).join("")}
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button id="favBtn2" class="${favorites.includes(num) ? "fav-on" : ""}">
+        ${favorites.includes(num) ? "★" : "☆"} علاقه‌مندی
+      </button>
+      <button id="cmpBtn2" class="${compareList.includes(num) ? "cmp-on" : ""}">
+        ${compareList.includes(num) ? "✓" : "⚖️"} مقایسه
+      </button>
+    </div>
+  `;
+
+  document.querySelectorAll(".cell.active").forEach(c => c.classList.remove("active"));
+  const t = document.querySelector(`.cell[data-num="${num}"]`);
+  if (t) t.classList.add("active");
+
+  $("closeElementModal")?.addEventListener("click", closeElementModal);
+  $("favBtn2")?.addEventListener("click", () => toggleFav(num, el));
+  $("cmpBtn2")?.addEventListener("click", () => toggleCmp(num, el));
+
+  elementModal.classList.add("open");
+}
+
+function closeElementModal() {
+  elementModal.classList.remove("open");
+  document.querySelectorAll(".cell.active").forEach(c => c.classList.remove("active"));
+}
+elementModal.addEventListener("click", e => {
+  if (e.target.id === "elementModal") closeElementModal();
+});
+
+/* ============ Toggle Fav / Cmp ============ */
+function toggleFav(num, el) {
+  const i = favorites.indexOf(num);
+  if (i === -1) { favorites.push(num); toast("⭐ اضافه شد"); }
+  else { favorites.splice(i, 1); toast("حذف شد"); }
+  saveFav();
+  document.querySelector(`.cell[data-num="${num}"]`)?.classList.toggle("is-fav", favorites.includes(num));
+  showInfo(el);
+  playClick();
+}
+
+function toggleCmp(num, el) {
+  const i = compareList.indexOf(num);
+  if (i === -1) {
+    if (compareList.length >= 2) { toast("حداکثر ۲ عنصر! ⚖️"); return; }
+    compareList.push(num);
+    toast("⚖️ اضافه شد");
+  } else {
+    compareList.splice(i, 1);
+    toast("حذف شد");
+  }
+  saveCmp();
+  document.querySelector(`.cell[data-num="${num}"]`)?.classList.toggle("in-compare", compareList.includes(num));
+  showInfo(el);
+  playClick();
+}
+
+$("favBtn").addEventListener("click", () => {
+  if (favorites.length === 0) { toast("هنوز علاقه‌مندی نداری ⭐"); return; }
+  currentFilter = "fav";
+  document.querySelectorAll(".filters button").forEach(x => x.classList.remove("active"));
+  applyFilters();
+  toast(`${favorites.length} عنصر علاقه‌مندی ⭐`);
+  playClick();
+});
+
+/* ============ Compare Modal ============ */
+function openCompare(n1, n2) {
+  const e1 = elements.find(e => e[0] === n1);
+  const e2 = elements.find(e => e[0] === n2);
+  if (!e1 || !e2) return;
+  const grid = $("compareGrid");
+  grid.innerHTML = "";
+  [e1, e2].forEach(el => {
+    const [num, sym, name, mass, cat, row, col, desc, facts, config] = el;
+    const shells = electronShells(num);
+    const card = document.createElement("div");
+    card.className = "modal-card";
+    card.innerHTML = `
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px">
+        <div class="sym-badge ${cat}" style="width:60px;height:60px;border-radius:12px">
+          <div class="s" style="font-size:1.4rem">${sym}</div>
+          <div class="n">${num}</div>
+        </div>
+        <div>
+          <h4 style="font-size:1.05rem">${name}</h4>
+          <div style="color:var(--text-dim);font-size:.78rem">${catNames[cat]}</div>
+        </div>
+      </div>
+      <div class="info-grid" style="grid-template-columns:1fr">
+        <div class="info-item"><div class="label">جرم اتمی</div><div class="value">${mass}</div></div>
+        <div class="info-item"><div class="label">پیکربندی</div><div class="value" style="font-size:.72rem;direction:ltr;text-align:left">${config}</div></div>
+      </div>
+      <div class="bohr-card" style="margin-top:12px">
+        ${buildBohrSVG(shells, sym, "cmb" + num)}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  $("compareOverlay").classList.add("open");
+}
+
+$("compareClose").addEventListener("click", () => {
+  $("compareOverlay").classList.remove("open");
+  playClick();
+});
+$("compareOverlay").addEventListener("click", e => {
+  if (e.target.id === "compareOverlay") $("compareOverlay").classList.remove("open");
+});
+
+/* ============ Bohr SVG ============ */
+function buildBohrSVG(shells, sym, gradId) {
+  const cx = 150, cy = 150;
+  const maxR = 130, minR = 30;
+  const n = shells.length;
+  const step = n > 1 ? (maxR - minR) / (n - 1) : 0;
+
+  let orbits = "", groups = "";
+  shells.forEach((count, i) => {
+    const r = minR + i * step;
+    orbits += `<circle class="orbit" cx="${cx}" cy="${cy}" r="${r}"/>`;
+    let dots = "";
+    for (let k = 0; k < count; k++) {
+      const a = (360 / count) * k;
+      const rad = (a * Math.PI) / 180;
+      dots += `<circle class="electron" cx="${cx + r * Math.cos(rad)}" cy="${cy + r * Math.sin(rad)}" r="2.8"/>`;
+    }
+    groups += `<g class="orbit-group" style="animation-duration:${12 + i * 6}s">${dots}</g>`;
+  });
+
+  return `
+    <svg class="bohr-svg" viewBox="0 0 300 300">
+      <defs>
+        <radialGradient id="${gradId}" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#a855f7"/>
+          <stop offset="100%" stop-color="#5b8cff"/>
+        </radialGradient>
+      </defs>
+      ${orbits}${groups}
+      <circle class="nucleus" cx="${cx}" cy="${cy}" r="22" fill="url(#${gradId})"/>
+      <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="JetBrains Mono, monospace">${sym}</text>
+    </svg>
+  `;
+}
+
+/* ============ Filters ============ */
+const filters = $("filters");
+const filterList = [
+  { key: "all", label: "همه" },
+  ...Object.entries(catNames).map(([k, v]) => ({ key: k, label: v }))
+];
+filterList.forEach((f, i) => {
+  const b = document.createElement("button");
+  b.textContent = f.label;
+  b.dataset.cat = f.key;
+  if (i === 0) b.classList.add("active");
+  filters.appendChild(b);
+});
+
+let currentFilter = "all";
+function applyFilters() {
+  const q = $("search").value.trim().toLowerCase();
+  document.querySelectorAll(".cell").forEach(c => {
+    if (c.classList.contains("lanth-header") || c.classList.contains("actin-header")) return;
+    const ms = !q || c.dataset.sym?.includes(q) || c.dataset.name?.includes(q) || c.dataset.num?.includes(q);
+    let mc;
+    if (currentFilter === "all") mc = true;
+    else if (currentFilter === "fav") mc = c.classList.contains("is-fav");
+    else mc = c.dataset.cat === currentFilter;
+    c.classList.toggle("dim", !(ms && mc));
+  });
+}
+filters.addEventListener("click", e => {
+  if (e.target.tagName === "BUTTON") {
+    filters.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+    e.target.classList.add("active");
+    currentFilter = e.target.dataset.cat;
+    applyFilters();
+    playClick();
+  }
+});
+$("search").addEventListener("input", applyFilters);
+
+/* ============ Init ============ */
+updateCompareBar();
+</script>
+</body>
+</html>
